@@ -117,18 +117,47 @@ export function useTicketView(tickets: Ticket[] = []) {
       case 'type':
         return [
           {
-            id: 'bug',
-            title: 'Bug',
-            color: 'bg-red-500',
-            tickets: sortedTickets.filter(t => t.type === 'bug'),
+            id: 'email',
+            title: 'Email',
+            color: 'bg-blue-500',
+            tickets: sortedTickets.filter(t => t.type?.toLowerCase() === 'email'),
           },
           {
-            id: 'feature',
-            title: 'Feature',
-            color: 'bg-blue-500',
-            tickets: sortedTickets.filter(t => t.type === 'feature'),
+            id: 'access',
+            title: 'Access',
+            color: 'bg-green-500',
+            tickets: sortedTickets.filter(t => t.type?.toLowerCase() === 'access'),
           },
-          // Add other type columns as needed
+          {
+            id: 'staff_enrollment',
+            title: 'Staff Enrollment',
+            color: 'bg-purple-500',
+            tickets: sortedTickets.filter(t => t.type?.toLowerCase() === 'staff_enrollment'),
+          },
+          {
+            id: 'printer_issues',
+            title: 'Printer Issues',
+            color: 'bg-orange-500',
+            tickets: sortedTickets.filter(t => t.type?.toLowerCase() === 'printer_issues'),
+          },
+          {
+            id: 'network_issues',
+            title: 'Network Issues',
+            color: 'bg-red-500',
+            tickets: sortedTickets.filter(t => t.type?.toLowerCase() === 'network_issues'),
+          },
+          {
+            id: 'write_off',
+            title: 'Write-off',
+            color: 'bg-gray-500',
+            tickets: sortedTickets.filter(t => t.type?.toLowerCase() === 'write_off'),
+          },
+          {
+            id: 'it_recommendation_analysis',
+            title: 'IT recommendation/Analysis',
+            color: 'bg-teal-500',
+            tickets: sortedTickets.filter(t => t.type?.toLowerCase() === 'it_recommendation_analysis'),
+          },
         ];
       case 'assignee':
         const assignees = Array.from(new Set(sortedTickets.map(t => t.assignedTo?.name || 'Unassigned')));
