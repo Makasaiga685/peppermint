@@ -134,7 +134,7 @@ model Ticket {
   fromImap   Boolean
   Number     Int          @default(autoincrement())
   status     TicketStatus @default(needs_support)
-  type       TicketType   @default(support)
+  type       TicketType   @default(email)
   hidden     Boolean      @default(false)
   createdBy  Json?
   locked     Boolean      @default(false)
@@ -425,14 +425,13 @@ enum TicketStatus {
 }
 
 enum TicketType {
-  bug
-  feature
-  support
-  incident
-  service
-  maintenance
+  email
   access
-  feedback
+  staff_enrollment
+  printer_issues
+  network_issues
+  write_off
+  it_recommendation_analysis
 }
 
 enum Template {

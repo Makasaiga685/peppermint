@@ -18,13 +18,13 @@ function classNames(...classes) {
 }
 
 const type = [
-  { id: 5, name: "Incident" },
-  { id: 1, name: "Service" },
-  { id: 2, name: "Feature" },
-  { id: 3, name: "Bug" },
-  { id: 4, name: "Maintenance" },
-  { id: 6, name: "Access" },
-  { id: 8, name: "Feedback" },
+  { id: 1, name: "Email", value: "email" },
+  { id: 2, name: "Access", value: "access" },
+  { id: 3, name: "Staff Enrollment", value: "staff_enrollment" },
+  { id: 4, name: "Printer Issues", value: "printer_issues" },
+  { id: 5, name: "Network Issues", value: "network_issues" },
+  { id: 6, name: "Write-off", value: "write_off" },
+  { id: 7, name: "IT recommendation/Analysis", value: "it_recommendation_analysis" },
 ];
 
 export default function CreateTicketModal({ keypress, setKeyPressDown }) {
@@ -47,7 +47,7 @@ export default function CreateTicketModal({ keypress, setKeyPressDown }) {
   const [priority, setPriority] = useState("medium");
   const [options, setOptions] = useState<any>();
   const [users, setUsers] = useState<any>();
-  const [selected, setSelected] = useState<any>(type[3]);
+  const [selected, setSelected] = useState<any>(type[0]);
 
   const fetchClients = async () => {
     await fetch(`/api/v1/clients/all`, {
@@ -102,7 +102,7 @@ export default function CreateTicketModal({ keypress, setKeyPressDown }) {
         detail: issue,
         priority,
         engineer,
-        type: selected.name,
+        type: selected.value,
         createdBy: {
           id: user.id,
           name: user.name,
